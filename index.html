@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>우리 가족 앨범</title>
+  <meta name="description" content="GitHub 저장소 루트 폴더별 이미지를 자동으로 불러오는 가족 앨범 웹사이트" />
+  <meta name="theme-color" content="#c49a73" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="alternate icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://api.github.com" crossorigin>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient--left" aria-hidden="true"></div>
+  <div class="ambient ambient--right" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <header class="hero shell-card container">
+      <div class="hero__frame">
+        <p class="hero__eyebrow">Family Archive</p>
+        <h1>우리 가족 앨범</h1>
+        <p class="hero__subcopy">소중한 순간을 오래 남길 수 있도록 차분하고 품위 있게 정리한 가족 기록 공간</p>
+      </div>
+    </header>
+
+    <div class="toolbar container">
+      <button id="menuToggle" class="menu-toggle shell-card" type="button" aria-expanded="false" aria-controls="sidebarDrawer" aria-label="앨범 메뉴 열기">
+        <strong>앨범 메뉴</strong>
+      </button>
+    </div>
+
+    <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
+
+    <main class="container app-grid">
+      <aside id="sidebarDrawer" class="sidebar shell-card" aria-hidden="true">
+        <div class="sidebar__head">
+          <p class="section-kicker">Albums</p>
+          <h2>앨범 메뉴</h2>
+          <p class="section-copy">저장소 루트에 만든 폴더가 자동으로 표시됩니다.</p>
+        </div>
+
+        <div id="albumMenu" class="album-menu" aria-label="앨범 메뉴"></div>
+
+        <div class="sidebar__foot">
+          <div class="sidebar-note">
+            <strong>업로드 방식</strong>
+            <span>루트에 폴더 생성 → 폴더 안에 사진 업로드</span>
+          </div>
+        </div>
+      </aside>
+
+      <section class="content-column">
+        <section class="album-hero shell-card">
+          <div class="album-hero__text">
+            <p class="section-kicker">Selected Album</p>
+            <h2 id="albumTitle">앨범 불러오는 중...</h2>
+            <p id="albumMeta" class="album-meta">GitHub 저장소 루트 폴더를 확인하고 있습니다.</p>
+          </div>
+          <div class="album-hero__actions">
+            <button id="refreshBtn" class="action-btn" type="button">새로고침</button>
+          </div>
+        </section>
+
+        <section id="statusCard" class="status shell-card" aria-live="polite">
+          <div class="loader"></div>
+          <p>앨범 데이터를 불러오는 중입니다.</p>
+        </section>
+
+        <section id="gallery" class="gallery" aria-live="polite"></section>
+      </section>
+    </main>
+  </div>
+
+  <div id="lightbox" class="lightbox" hidden>
+    <button class="lightbox__close" id="closeLightbox" aria-label="닫기">×</button>
+    <div class="lightbox__panel">
+      <img id="lightboxImage" alt="확대 이미지" />
+      <p id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <template id="photoCardTemplate">
+    <article class="photo-card shell-card">
+      <button class="photo-card__button" type="button">
+        <div class="photo-card__media">
+          <img class="photo-card__image" alt="" loading="lazy" />
+          <div class="photo-card__shade"></div>
+        </div>
+        <div class="photo-card__body">
+          <strong class="photo-card__title"></strong>
+          <span class="photo-card__sub">사진 크게 보기</span>
+        </div>
+      </button>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>

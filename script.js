@@ -30,7 +30,6 @@ const elements = {
   albumMeta: document.getElementById('albumMeta'),
   gallery: document.getElementById('gallery'),
   statusCard: document.getElementById('statusCard'),
-  refreshBtn: document.getElementById('refreshBtn'),
   lightbox: document.getElementById('lightbox'),
   lightboxImage: document.getElementById('lightboxImage'),
   lightboxCaption: document.getElementById('lightboxCaption'),
@@ -151,7 +150,7 @@ function renderActiveAlbum() {
 
   if (!album) {
     elements.albumTitle.textContent = '앨범이 없습니다';
-    elements.albumMeta.textContent = '저장소 루트에 이미지가 들어 있는 폴더를 추가해 주세요.';
+    elements.albumMeta.textContent = '';
     elements.gallery.innerHTML = '';
     setStatus('저장소 루트에 이미지가 들어 있는 폴더가 없습니다.', true);
     return;
@@ -159,7 +158,7 @@ function renderActiveAlbum() {
 
   appState.activeAlbumPath = album.path;
   elements.albumTitle.textContent = album.name;
-  elements.albumMeta.textContent = `${album.images.length}장의 사진 · 폴더 경로: ${album.path}`;
+  elements.albumMeta.textContent = '';
   elements.gallery.innerHTML = '';
 
   if (!album.images.length) {
@@ -248,7 +247,7 @@ async function loadAlbums() {
   } catch (error) {
     console.error(error);
     elements.albumTitle.textContent = '불러오기에 실패했습니다';
-    elements.albumMeta.textContent = '저장소 구조 또는 공개 설정을 확인해 주세요.';
+    elements.albumMeta.textContent = '';
     elements.albumMenu.innerHTML = '';
     elements.gallery.innerHTML = '';
     setStatus(
@@ -258,7 +257,7 @@ async function loadAlbums() {
   }
 }
 
-elements.refreshBtn.addEventListener('click', loadAlbums);
+if (elements.refreshBtn) elements.refreshBtn.addEventListener('click', loadAlbums);
 elements.closeLightbox.addEventListener('click', closeLightbox);
 elements.menuToggle.addEventListener('click', () => setDrawer(!appState.isDrawerOpen));
 elements.drawerBackdrop.addEventListener('click', () => setDrawer(false));

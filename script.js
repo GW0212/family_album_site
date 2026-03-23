@@ -179,6 +179,10 @@ function renderActiveAlbum() {
     img.alt = image.name;
     title.textContent = image.name;
 
+    if (/\.png$/i.test(image.name)) {
+      node.classList.add('is-transparent');
+    }
+
     button.addEventListener('click', () => openLightbox(image.download_url, image.name));
     elements.gallery.appendChild(node);
   });
